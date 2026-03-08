@@ -171,7 +171,7 @@ class ReunionController extends BaseController
                                     'render' => $renders['show']
                                 ],
                                 'participants' => [
-                                    'target' => '#exampleModalSizeNormal',
+                                    'target' => '#exampleModalSizeLg2',
                                     'url' => $this->generateUrl('app_reunion_reunion_participants', ['id' => $value]),
                                     'ajax' => true,
                                     'icon' => '%icon% bi bi-people',
