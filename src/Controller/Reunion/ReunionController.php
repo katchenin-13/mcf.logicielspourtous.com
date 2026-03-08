@@ -26,6 +26,8 @@ use Symfony\Component\Form\Extension\Core\Type\TimeType;
 #[Route('/ads/reunion/reunion')]
 class ReunionController extends BaseController
 {
+    use \App\Controller\FileTrait;
+
     const INDEX_ROOT_NAME = 'app_reunion_reunion_index';
 
     #[Route('/', name: 'app_reunion_reunion_index', methods: ['GET', 'POST'])]
@@ -112,6 +114,21 @@ class ReunionController extends BaseController
                         return true;
                     }
                 }),
+                'participants' => new ActionRender(function () use ($permission) {
+                    if ($permission == 'R') {
+                        return true;
+                    } elseif ($permission == 'RD') {
+                        return true;
+                    } elseif ($permission == 'RU') {
+                        return true;
+                    } elseif ($permission == 'CRUD') {
+                        return true;
+                    } elseif ($permission == 'CRU') {
+                        return true;
+                    } elseif ($permission == 'CR') {
+                        return true;
+                    }
+                }),
 
             ];
 
@@ -152,6 +169,14 @@ class ReunionController extends BaseController
                                     'icon' => '%icon% bi bi-eye',
                                     'attrs' => ['class' => 'btn-primary'],
                                     'render' => $renders['show']
+                                ],
+                                'participants' => [
+                                    'target' => '#exampleModalSizeLg2',
+                                    'url' => $this->generateUrl('app_reunion_reunion_participants', ['id' => $value]),
+                                    'ajax' => true,
+                                    'icon' => '%icon% bi bi-people',
+                                    'attrs' => ['class' => 'btn-info', 'title' => 'Détails participants'],
+                                    'render' => $renders['participants']
                                 ],
                                 'delete' => [
                                     'target' => '#exampleModalSizeNormal',
@@ -348,6 +373,32 @@ class ReunionController extends BaseController
         return $this->renderForm('reunion/reunion/delete.html.twig', [
             'reunion' => $reunion,
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/participants', name: 'app_reunion_reunion_participants', methods: ['GET'])]
+    public function participants(Reunion $reunion): Response
+    {
+        return $this->render('reunion/reunion/participants.html.twig', [
+            'reunion' => $reunion,
+        ]);
+    }
+
+    #[Route('/{id}/participants/imprimer', name: 'app_reunion_reunion_participants_imprimer', methods: ['GET'])]
+    public function imprimerParticipants(Reunion $reunion): Response
+    {
+        $html = $this->renderView('reunion/reunion/pdf_participants.html.twig', [
+            'reunion' => $reunion
+        ]);
+
+        return $this->renderPdf('reunion/reunion/pdf_participants.html.twig', [
+            'reunion' => $reunion
+        ], [
+            'orientation' => 'P',
+            'format' => 'A4',
+            'showWaterkImage' => true,
+            'watermarkImg' => 'assets/images/logo.png', // Fallback or customize as needed
+            'file_name' => 'liste_presence_' . $reunion->getId() . '.pdf'
         ]);
     }
 }

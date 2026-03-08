@@ -33,7 +33,7 @@ class Reunion
 
 
 
-    #[ORM\OneToMany(mappedBy: 'reunion', targetEntity: Employe::class, cascade: ['persist', 'remove'])]
+    #[ORM\ManyToMany(targetEntity: Employe::class, inversedBy: 'participant_reunion')]
     private Collection $participants;
 
 
@@ -139,7 +139,7 @@ class Reunion
     {
         if (!$this->participants->contains($participant)) {
             $this->participants->add($participant);
-            $participant->setReunion($this);
+            $participant->addParticipantReunion($this);
         }
 
         return $this;
@@ -148,10 +148,7 @@ class Reunion
     public function removeParticipant(Employe $participant): static
     {
         if ($this->participants->removeElement($participant)) {
-            // set the owning side to null (unless already changed)
-            if ($participant->getReunion() === $this) {
-                $participant->setReunion(null);
-            }
+            $participant->removeParticipantReunion($this);
         }
 
         return $this;

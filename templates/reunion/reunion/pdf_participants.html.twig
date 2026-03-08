@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste de Présence - {{ reunion.libReunion }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .info-reunion {
+            margin-bottom: 30px;
+        }
+        .info-reunion p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Liste de Présence</h2>
+
+    <div class="info-reunion">
+        <p><strong>Objet de la réunion :</strong> {{ reunion.libReunion }}</p>
+        <p><strong>Date :</strong> {{ reunion.dateReunion ? reunion.dateReunion|date('d/m/Y') : '-' }}</p>
+        <p><strong>Heure :</strong> {{ reunion.heureDebut ? reunion.heureDebut|date('H:i') : '-' }} à {{ reunion.heureFin ? reunion.heureFin|date('H:i') : '-' }}</p>
+        <p><strong>Président de séance :</strong> {{ reunion.president ? reunion.president.nomComplet : '-' }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th width="5%">N°</th>
+                <th width="35%">Nom & Prénoms</th>
+                <th width="20%">Contact</th>
+                <th width="20%">Fonction / Structure</th>
+                <th width="20%">Signature</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, participant in reunion.participants %}
+                <tr>
+                    <td class="text-center">{{ key + 1 }}</td>
+                    <td>{{ participant.nomComplet }}</td>
+                    <td>{{ participant.contact }}</td>
+                    <td>{{ participant.fonction ? participant.fonction.libelle : '' }}</td>
+                    <td></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">Aucun participant affecté à cette réunion.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
