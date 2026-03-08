@@ -33,8 +33,8 @@ const INDEX_ROOT_NAME = 'app_gestionstock_article_index';
     $permission = $this->menu->getPermissionIfDifferentNull($this->security->getUser()->getGroupe()->getId(),self::INDEX_ROOT_NAME);
 
     $table = $dataTableFactory->create()
-            ->add('libelle', textColumn::class, ['label' => 'Libellé'])
-            ->add('categorie', textColumn::class, ['label' => 'Catégorie', 'field' => 'c.libelle'])
+            ->add('designation', textColumn::class, ['label' => 'Désignation'])
+            ->add('famille', textColumn::class, ['label' => 'Famille', 'field' => 'c.libelle'])
             ->add('seuil', textColumn::class, ['label' => 'Seuil'])
             ->add('quantite', textColumn::class, ['label' => 'Quantité'])
 
@@ -43,8 +43,8 @@ const INDEX_ROOT_NAME = 'app_gestionstock_article_index';
     'query' => function (QueryBuilder $qb) {
     $qb->select('a,c')
     ->from(Article::class, 'a')
-    ->join('a.categorie', 'c')
-   ->orderBy('a.libelle', 'ASC');
+    ->join('a.famille', 'c')
+   ->orderBy('a.designation', 'ASC');
     },
     ])
     ->setName('dt_app_gestionstock_article');

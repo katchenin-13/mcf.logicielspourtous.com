@@ -159,7 +159,7 @@
         })
 
         $(function () {
-            init_select2(null, null, '.form-card');
+            init_select2(null, null, '.content-doc');
 
             
             $('.no-auto').each(function () {
@@ -195,7 +195,7 @@
                     addDeleteLink($this);
                     $this.find("select").each(function() {
                         const $this = $(this);
-                        init_select2($this, null, '.form-card'); 
+                        init_select2($this, null, '.content-doc'); 
                     });
 
 
@@ -228,7 +228,7 @@
                
                 $prototype.find("select").each(function() {
                    const $this = $(this);
-                   init_select2($this, null, '.form-card'); 
+                   init_select2($this, null, '.content-doc'); 
                 });
 
 

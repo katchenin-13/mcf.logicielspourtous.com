@@ -169,9 +169,7 @@ class CourierInterneController extends BaseController
                                     'url' => $this->generateUrl('app_courrier_courier_interne_delete', ['id' => $value]), 'ajax' => true, 'icon' => '%icon% bi bi-trash', 'attrs' => ['class' => 'btn-main'], 'render' => $renders['delete']
                                 ],
                                 'archive' => [
-                                    'url' => $this->generateUrl('app_courrier_courier_interne_archive', ['id' => $value]), 'ajax' => true, 'icon' => '%icon% bi bi-file', 'attrs' => ['class' => 'btn-dark', 'title' => 'Archive'], 'render' => new ActionRender(function () use ($renders) {
-                                        return $renders['archive'];
-                                    })
+                                    'url' => $this->generateUrl('app_courrier_courier_interne_archive', ['id' => $value]), 'ajax' => true, 'icon' => '%icon% bi bi-file', 'attrs' => ['class' => 'btn-main', 'title' => 'Archive'], 'render' => $renders['archive']
                                 ],
 
                                 'accuse' => [
@@ -232,7 +230,7 @@ class CourierInterneController extends BaseController
                 'uploadDir' => $this->getUploadDir(self::UPLOAD_PATH, true),
                 'attrs' => ['class' => 'filestyle'],
             ],
-            'type' => 'autre',
+            'type' => 'interne',
             'validation_groups' => $validationGroups,
             'action' => $this->generateUrl('app_courrier_courier_interne_new')
         ]);
@@ -305,7 +303,7 @@ class CourierInterneController extends BaseController
                 'uploadDir' => $this->getUploadDir(self::UPLOAD_PATH, true),
                 'attrs' => ['class' => 'filestyle'],
             ],
-            'type' => 'autre',
+            'type' => 'interne',
             'validation_groups' => $validationGroups,
             'action' => $this->generateUrl('app_courrier_courier_interne_edit', [
                 'id' => $courierArrive->getId()

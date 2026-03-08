@@ -60,6 +60,9 @@ class CourierArrive
     #[ORM\ManyToOne(inversedBy: 'courierArrives', cascade: ['persist'])]
     private ?Utilisateur $user = null;
 
+    #[ORM\ManyToOne(targetEntity: Employe::class)]
+    private ?Employe $employe = null;
+
     #[ORM\ManyToOne(inversedBy: 'courierArrives', cascade: ['persist'])]
     private ?Entreprise $entreprise = null;
 
@@ -269,6 +272,18 @@ class CourierArrive
     public function setUser(?Utilisateur $user): static
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getEmploye(): ?Employe
+    {
+        return $this->employe;
+    }
+
+    public function setEmploye(?Employe $employe): static
+    {
+        $this->employe = $employe;
 
         return $this;
     }

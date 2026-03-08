@@ -6,6 +6,7 @@ use App\Entity\Client;
 use App\Entity\CourierArrive;
 use App\Entity\FichierAccusseReception;
 use App\Entity\User;
+use App\Entity\Employe;
 use App\Entity\Utilisateur;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -83,7 +84,7 @@ class CourierArriveType extends AbstractType
                     "by_reference" => true,
                     "empty_data" => '',
                 ])
-                ->add('objet', TextType::class)
+                ->add('objet', TextType::class);
                 /*  ->add('type', ChoiceType::class,
                 [
                     'expanded' => false,
@@ -100,23 +101,39 @@ class CourierArriveType extends AbstractType
 
                     ]),
                 ])*/
-                ->add('user', EntityType::class, [
-                    'required' => false,
-                    'class' => Utilisateur::class,
-                    'query_builder' => function (EntityRepository $er) {
-                        return $er->createQueryBuilder('u')
-                            ->orderBy('u.id', 'DESC');
-                    },
-                    'label' => 'Réceptionné par',
-                    'placeholder' => 'Selectionner un recepteur',
-                    'choice_label' => function ($user) {
-                        return $user->getNomComplet();
-                    },
-                    'attr' => ['class' => 'form-control has-select2', 'id' => 'validationCustom05']
+        if ($options['type'] == 'interne') {
+            $builder->add('employe', EntityType::class, [
+                'required' => false,
+                'class' => Employe::class,
+                'query_builder' => function (EntityRepository $er) {
+                    return $er->createQueryBuilder('e')
+                        ->orderBy('e.id', 'DESC');
+                },
+                'label' => 'Réceptionné par',
+                'placeholder' => 'Selectionner un recepteur',
+                'choice_label' => function ($employe) {
+                    return $employe->getNomComplet();
+                },
+                'attr' => ['class' => 'form-control has-select2', 'id' => 'validationCustom05']
+            ]);
+        } else {
+            $builder->add('user', EntityType::class, [
+                'required' => false,
+                'class' => Utilisateur::class,
+                'query_builder' => function (EntityRepository $er) {
+                    return $er->createQueryBuilder('u')
+                        ->orderBy('u.id', 'DESC');
+                },
+                'label' => 'Réceptionné par',
+                'placeholder' => 'Selectionner un recepteur',
+                'choice_label' => function ($user) {
+                    return $user->getNomComplet();
+                },
+                'attr' => ['class' => 'form-control has-select2', 'id' => 'validationCustom05']
+            ]);
+        }
 
-                ])
-
-                ->add('expediteur', TextType::class, [
+            $builder->add('expediteur', TextType::class, [
                     'required' => false,
                 ])
 

@@ -163,7 +163,7 @@ class EntreeController extends BaseController
     {
         $entree = new Entree();
         $ligneEntrees = new LigneEntree();
-        $entree->addLigneEntree($ligneEntrees);
+        $entree->addLigne($ligneEntrees);
         $form = $this->createForm(EntreeType::class, $entree, [
             'method' => 'POST',
             'action' => $this->generateUrl('app_gestionstock_entree_new')

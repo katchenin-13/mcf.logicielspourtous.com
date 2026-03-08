@@ -22,7 +22,9 @@
                </div>
            </div>
            <div class="col-md-4">
-           <a class="btn btn-dark btn-sm" target="_blank" href="{{ path('fichier_index', {id:  fichier.fichier}) }}" download> <i class="bi bi-upload"></i>
+          {#  <a class="btn btn-dark btn-sm" target="_blank" href="{{ path('fichier_index', {id:  fichier.fichier}) }}" download> <i class="bi bi-upload"></i>
+                </a> #}
+                 <a class="btn btn-dark btn-sm" style="margin-top: 0px;" target="_blank" href="{{ asset('uploads/' ~ fichier.path ~ '/' ~ fichier.alt) }} " download> <i class="bi bi-upload"></i>
                 </a>
                {# <a class="btn btn-primary-gradient" target="_blank" href="{{ asset('uploads/images/' ~ fichier.path) }}" download> <i class="fe fe-download"></i>
                    <span style="font-weight: bolder;color: white">Télecharger</span></a> #}

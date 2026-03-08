@@ -456,7 +456,7 @@ class MissionController extends BaseController
             $workflow = $this->workflow->get($mission, 'mission');
 
             if ($form->isValid()) {
-                if ($form->getClickedButton()->getName() === 'valider') {
+                if ($request->get('valider')) {
 
                     try {
                         if ($workflow->can($mission, 'valider')) {

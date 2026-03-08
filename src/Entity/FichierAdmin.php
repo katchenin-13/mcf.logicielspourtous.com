@@ -176,6 +176,9 @@ class FichierAdmin
             $this->alt
         );
 
+        // On libère le fichier pour éviter l'erreur de sérialisation (Serialization of UploadedFile is not allowed)
+        $this->file = null;
+
         // On déplace le fichier envoyé dans le répertoire de notre choix
 
     }
@@ -368,5 +371,35 @@ class FichierAdmin
         $this->filePrefix = $filePrefix;
 
         return $this;
+    }
+
+    public function __serialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'size' => $this->size,
+            'path' => $this->path,
+            'alt' => $this->alt,
+            'dateCreation' => $this->dateCreation,
+            'url' => $this->url,
+            'verifieIfeditEmployeDocument' => $this->verifieIfeditEmployeDocument,
+            'uploadDir' => $this->uploadDir,
+            'filePrefix' => $this->filePrefix,
+            'tempFilename' => $this->tempFilename,
+        ];
+    }
+
+    public function __unserialize(array $data): void
+    {
+        $this->id = $data['id'] ?? null;
+        $this->size = $data['size'] ?? null;
+        $this->path = $data['path'] ?? null;
+        $this->alt = $data['alt'] ?? null;
+        $this->dateCreation = $data['dateCreation'] ?? null;
+        $this->url = $data['url'] ?? null;
+        $this->verifieIfeditEmployeDocument = $data['verifieIfeditEmployeDocument'] ?? null;
+        $this->uploadDir = $data['uploadDir'] ?? null;
+        $this->filePrefix = $data['filePrefix'] ?? '';
+        $this->tempFilename = $data['tempFilename'] ?? null;
     }
 }

@@ -93,7 +93,6 @@ class MissionType extends AbstractType
                 'multiple'      => true,
             ]
         )
-            ->add('compteRendu')
       
         ->add('fichier', FichierType::class, ['label' => 'JOINDRE LES TDR', 'label' => false, 'doc_options' => $options['doc_options'], 'required' => $options['doc_required'] ?? true])
         ->add('ligneMissions', CollectionType::class, [
@@ -109,6 +108,11 @@ class MissionType extends AbstractType
 
         ])
       
+        ->add('justification', TextareaType::class, [
+            'label' => 'Commentaire',
+            "required" => false,
+            'attr' => ['readonly' => false, ]
+        ])
         ;
 
         $builder->get('dateFinPrevue')->addModelTransformer(new CallbackTransformer(
@@ -131,13 +135,8 @@ class MissionType extends AbstractType
       
           }
 
-        if ($etat == "en_cours") {
-            $builder->add('justification', TextareaType::class, [
-                'label' => 'Commentaire',
-                "required" => false,
-                'attr' => ['readonly' => false, ]
-            ])
-            ->add('valider', SubmitType::class, ['label' => 'Valider', 'attr' => ['class' => 'btn btn-main btn-ajax valider btn-sm ']]);
+        if ($etat == "en_cours" || $etat == "valider") {
+            $builder->add('valider', SubmitType::class, ['label' => 'Valider', 'attr' => ['class' => 'btn btn-main btn-ajax valider btn-sm ']]);
         }
 
 

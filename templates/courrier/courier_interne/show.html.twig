@@ -16,47 +16,51 @@
         <tbody>
                             <tr>
                     <th>Id</th>
-                    <td>{{ courier_arrive.id }}</td>
+                    <td>{{ courier_interne.id }}</td>
                 </tr>
                             <tr>
                     <th>Numero</th>
-                    <td>{{ courier_arrive.numero }}</td>
+                    <td>{{ courier_interne.numero }}</td>
                 </tr>
                             <tr>
                     <th>dateCreation</th>
-                    <td>{{ courier_arrive.dateCreation ? courier_arrive.dateCreation|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ courier_interne.dateCreation ? courier_interne.dateCreation|date('Y-m-d H:i:s') : '' }}</td>
                 </tr>
                             <tr>
                     <th>Objet</th>
-                    <td>{{ courier_arrive.objet }}</td>
+                    <td>{{ courier_interne.objet }}</td>
                 </tr>
                             <tr>
                     <th>Categorie</th>
-                    <td>{{ courier_arrive.categorie }}</td>
+                    <td>{{ courier_interne.categorie }}</td>
                 </tr>
                             <tr>
                     <th>Active</th>
-                    <td>{{ courier_arrive.active }}</td>
+                    <td>{{ courier_interne.active }}</td>
                 </tr>
                             <tr>
                     <th>Etat</th>
-                    <td>{{ courier_arrive.etat ? 'Yes' : 'No' }}</td>
+                    <td>{{ courier_interne.etat ? 'Yes' : 'No' }}</td>
                 </tr>
                             <tr>
                     <th>Type</th>
-                    <td>{{ courier_arrive.type }}</td>
+                    <td>{{ courier_interne.type }}</td>
                 </tr>
                             <tr>
                     <th>Existe</th>
-                    <td>{{ courier_arrive.existe ? 'Yes' : 'No' }}</td>
+                    <td>{{ courier_interne.existe ? 'Yes' : 'No' }}</td>
                 </tr>
                             <tr>
                     <th>Rangement</th>
-                    <td>{{ courier_arrive.rangement }}</td>
+                    <td>{{ courier_interne.rangement }}</td>
                 </tr>
                             <tr>
                     <th>Expediteur</th>
-                    <td>{{ courier_arrive.expediteur }}</td>
+                    <td>{{ courier_interne.expediteur }}</td>
+                </tr>
+                <tr>
+                    <th>Réceptionné par</th>
+                    <td>{{ courier_interne.employe ? courier_interne.employe.nomComplet : (courier_interne.user ? courier_interne.user.nomComplet : '') }}</td>
                 </tr>
                     </tbody>
     </table>

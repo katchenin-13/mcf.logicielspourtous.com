@@ -15,14 +15,11 @@
     {{ form_start(form, {'attr': {'role':'form', 'class': 'form'}}) }}
     <div class="modal-body content-doc">
         {{ include('_includes/ajax/response.html.twig') }}
-       <div class="row">
-        <div class="col-md-6">
-            {{ form_row(form.reference)}}
+        <div class="row">
+            <div class="col-md-12">
+                {{ form_row(form.libelle)}}
+            </div>
         </div>
-        <div class="col-md-6">
-            {{ form_row(form.libelle)}}
-        </div>
-    </div>
     </div>
     <div class="p-8">
         {{ prototype_ligne_demandes(form) }}
@@ -112,7 +109,7 @@
 
                 $select.each(function () {
                     const $this = $(this);
-                    init_select2($this, null, '#exampleModalSizeSm2');
+                    init_select2($this, null, '.content-doc');
                     if ($this.hasClass('select-type')) {
                         let field_str = $this.find('option:selected').attr('data-require-fields');
                         const $parent = $this.closest('.row-colonne');
@@ -146,7 +143,7 @@
                 .replace(new RegExp(name, 'g'), index));
 
 
-            init_select2($prototype.find('select'), null, '#exampleModalSizeSm2');
+            init_select2($prototype.find('select'), null, '.content-doc');
 
 
             // On ajoute au prototype un lien pour pouvoir supprimer la prestation

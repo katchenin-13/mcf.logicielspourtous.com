@@ -23,14 +23,6 @@
                     <td>{{ mission.objetMission }}</td>
                 </tr>
                             <tr>
-                    <th>NumeroOM</th>
-                    <td>{{ mission.numeroOM }}</td>
-                </tr>
-                            <tr>
-                    <th>DateCreationMission</th>
-                    <td>{{ mission.dateCreationMission ? mission.dateCreationMission|date('Y-m-d H:i:s') : '' }}</td>
-                </tr>
-                            <tr>
                     <th>DateDebutPrevue</th>
                     <td>{{ mission.dateDebutPrevue ? mission.dateDebutPrevue|date('Y-m-d H:i:s') : '' }}</td>
                 </tr>
@@ -39,28 +31,8 @@
                     <td>{{ mission.dateFinPrevue ? mission.dateFinPrevue|date('Y-m-d H:i:s') : '' }}</td>
                 </tr>
                             <tr>
-                    <th>DateDebutEffective</th>
-                    <td>{{ mission.dateDebutEffective ? mission.dateDebutEffective|date('Y-m-d H:i:s') : '' }}</td>
-                </tr>
-                            <tr>
-                    <th>DateFinEffective</th>
-                    <td>{{ mission.dateFinEffective ? mission.dateFinEffective|date('Y-m-d H:i:s') : '' }}</td>
-                </tr>
-                            <tr>
-                    <th>MontantParticipantMission</th>
-                    <td>{{ mission.montantParticipantMission }}</td>
-                </tr>
-                            <tr>
-                    <th>PourcentageAvanceMission</th>
-                    <td>{{ mission.pourcentageAvanceMission }}</td>
-                </tr>
-                            <tr>
                     <th>InitiateurMission</th>
-                    <td>{{ mission.initiateurMission }}</td>
-                </tr>
-                            <tr>
-                    <th>ImputationBudgetaire</th>
-                    <td>{{ mission.imputationBudgetaire }}</td>
+                    <td>{{ mission.initiateurMission ? mission.initiateurMission.nomComplet : '' }}</td>
                 </tr>
                             <tr>
                     <th>Options</th>

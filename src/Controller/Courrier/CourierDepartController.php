@@ -177,11 +177,9 @@ class CourierDepartController extends BaseController
                                     'attrs' => ['class' => 'btn-main', 'title' => 'accuse'],
                                     'render' => $renders['accuse']
                                 ],
-                                /* 'archive' => [
-                                    'url' => $this->generateUrl('courierArrive_archive', ['id' => $value]), 'ajax' => true, 'icon' => '%icon% bi bi-file', 'attrs' => ['class' => 'btn-dark', 'title' => 'Archive'], 'render' => new ActionRender(function () use ($renders) {
-                                        return $renders['archive'];
-                                    })
-                                ], */
+                                'archive' => [
+                                    'url' => $this->generateUrl('courierArrive_archive', ['id' => $value]), 'ajax' => true, 'icon' => '%icon% bi bi-file', 'attrs' => ['class' => 'btn-main', 'title' => 'Archive'], 'render' => $renders['archive']
+                                ],
                             ]
 
                         ];

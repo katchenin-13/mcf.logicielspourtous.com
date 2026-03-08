@@ -18,7 +18,6 @@ class DemandeType extends AbstractType
     {
         $etat = $options['etat'];
         $builder
-            ->add('reference')
             ->add('libelle')
             
             // ->add('dateValidation',DateType::class, [

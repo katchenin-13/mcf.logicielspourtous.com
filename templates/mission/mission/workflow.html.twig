@@ -3,7 +3,7 @@
             {% from '_macros/ligne_missions.html.twig' import prototype_ligne_missions %}
 
     <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Modification Mission</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Validation Mission</h5>
         <div class="btn btn-icon btn-sm  ms-2" data-bs-dismiss="modal" aria-label="Close">
             <span class="svg-icon svg-icon-2x text-white">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -39,8 +39,6 @@
     <div class="col-md-6">
         {{ form_row(form.participants) }}
     </div>
-    <div class="col-md-12">
-        {{ form_row(form.compteRendu) }}
     </div>
     <div class="col-md-12">
         {{ form_row(form.justification) }}
@@ -53,8 +51,7 @@
     <div class="modal-footer">
         {# {{ include('_includes/ajax/loader.html.twig') }} #}
          <button type="button" class="btn btn-default btn-sm" data-bs-dismiss="modal">Annuler</button>
-       {# <button type="submit" class="btn btn-main btn-ajax btn-sm"><span class="spinner-border d-none  spinner-ajax spinner-border-sm" role="status" aria-hidden="true"></span> Valider</button> #}
-                {{ form_widget(form.valider) }}
+        <button type="submit" name="valider" class="btn btn-main btn-ajax btn-sm"><span class="spinner-border d-none  spinner-ajax spinner-border-sm" role="status" aria-hidden="true"></span> Valider</button>
     </div>
     {{ form_end(form) }}
 {% endblock %}

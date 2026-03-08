@@ -12,6 +12,11 @@ class DocumentAtelierType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
+        ->add('titre', \Symfony\Component\Form\Extension\Core\Type\TextType::class, [
+            'label' => false,
+            'required' => false,
+            'attr' => ['placeholder' => 'Titre de la pièce jointe', 'class' => 'form-control']
+        ])
         ->add('fichier', FichierType::class, ['label' => 'Fichier', 'label' => false, 'doc_options' => $options['doc_options'], 'required' => $options['doc_required'] ?? true])
 
         ;

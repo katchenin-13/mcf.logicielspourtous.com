@@ -16,47 +16,47 @@
         <tbody>
                             <tr>
                     <th>Id</th>
-                    <td>{{ courier_arrive.id }}</td>
+                    <td>{{ courier_depart.id }}</td>
                 </tr>
                             <tr>
                     <th>Numero</th>
-                    <td>{{ courier_arrive.numero }}</td>
+                    <td>{{ courier_depart.numero }}</td>
                 </tr>
                             <tr>
                     <th>DateReception</th>
-                    <td>{{ courier_arrive.dateReception ? courier_arrive.dateReception|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ courier_depart.dateReception ? courier_depart.dateReception|date('Y-m-d H:i:s') : '' }}</td>
                 </tr>
                             <tr>
                     <th>Objet</th>
-                    <td>{{ courier_arrive.objet }}</td>
+                    <td>{{ courier_depart.objet }}</td>
                 </tr>
                             <tr>
                     <th>Categorie</th>
-                    <td>{{ courier_arrive.categorie }}</td>
+                    <td>{{ courier_depart.categorie }}</td>
                 </tr>
                             <tr>
                     <th>Active</th>
-                    <td>{{ courier_arrive.active }}</td>
+                    <td>{{ courier_depart.active }}</td>
                 </tr>
                             <tr>
                     <th>Etat</th>
-                    <td>{{ courier_arrive.etat ? 'Yes' : 'No' }}</td>
+                    <td>{{ courier_depart.etat ? 'Yes' : 'No' }}</td>
                 </tr>
                             <tr>
                     <th>Type</th>
-                    <td>{{ courier_arrive.type }}</td>
+                    <td>{{ courier_depart.type }}</td>
                 </tr>
                             <tr>
                     <th>Existe</th>
-                    <td>{{ courier_arrive.existe ? 'Yes' : 'No' }}</td>
+                    <td>{{ courier_depart.existe ? 'Yes' : 'No' }}</td>
                 </tr>
                             <tr>
                     <th>Rangement</th>
-                    <td>{{ courier_arrive.rangement }}</td>
+                    <td>{{ courier_depart.rangement }}</td>
                 </tr>
                             <tr>
                     <th>Expediteur</th>
-                    <td>{{ courier_arrive.expediteur }}</td>
+                    <td>{{ courier_depart.expediteur }}</td>
                 </tr>
                     </tbody>
     </table>

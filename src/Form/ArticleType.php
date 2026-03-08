@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Article;
-use App\Entity\Categorie;
+use App\Entity\Famille;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -14,13 +14,13 @@ class ArticleType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('libelle', null, ['label' => 'Libellé'])
+            ->add('designation', null, ['label' => 'Désignation'])
             ->add('seuil', null, ['label' => 'Seuil'])
             ->add('quantite', null, ['label' => 'Quantité'])
-            ->add('categorie',EntityType::class,[
-                'class' => Categorie::class,
+            ->add('famille',EntityType::class,[
+                'class' => Famille::class,
                 'choice_label' => 'libelle',
-                'label' => 'Categorie'
+                'label' => 'Famille'
                 
             ])
         ;

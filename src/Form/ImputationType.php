@@ -20,7 +20,7 @@ class ImputationType extends AbstractType
                     'class'        => Employe::class,
                     'label'        => 'Employe',
                     'required' => True,
-                    'choice_label' => 'nom',
+                    'choice_label' => 'nomComplet',
                 
                     'multiple'     => false,
                     'expanded'     => false,
