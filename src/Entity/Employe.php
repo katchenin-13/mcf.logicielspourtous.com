@@ -69,8 +69,8 @@ class Employe
     #[ORM\ManyToMany(targetEntity: Mission::class, mappedBy: 'participants')]
     private Collection $participant_mission;
 
-    #[ORM\ManyToOne(inversedBy: 'participants')]
-    private ?Reunion $reunion = null;
+    #[ORM\ManyToMany(targetEntity: Reunion::class, mappedBy: 'participants')]
+    private Collection $participant_reunion;
 
     #[ORM\OneToMany(mappedBy: 'employe', targetEntity: Presence::class)]
     private Collection $presences;
@@ -97,6 +97,7 @@ class Employe
     {
         // $this->missions = new ArrayCollection();
         $this->participant_mission = new ArrayCollection();
+        $this->participant_reunion = new ArrayCollection();
         $this->presences = new ArrayCollection();
         $this->rapportages = new ArrayCollection();
         $this->reunions = new ArrayCollection();
@@ -337,14 +338,29 @@ class Employe
         return $this;
     }
 
-    public function getReunion(): ?Reunion
+    /**
+     * @return Collection<int, Reunion>
+     */
+    public function getParticipantReunion(): Collection
     {
-        return $this->reunion;
+        return $this->participant_reunion;
     }
 
-    public function setReunion(?Reunion $reunion): static
+    public function addParticipantReunion(Reunion $participantReunion): static
     {
-        $this->reunion = $reunion;
+        if (!$this->participant_reunion->contains($participantReunion)) {
+            $this->participant_reunion->add($participantReunion);
+            $participantReunion->addParticipant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeParticipantReunion(Reunion $participantReunion): static
+    {
+        if ($this->participant_reunion->removeElement($participantReunion)) {
+            $participantReunion->removeParticipant($this);
+        }
 
         return $this;
     }
